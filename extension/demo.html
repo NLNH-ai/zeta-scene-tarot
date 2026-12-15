@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>다음 한 장 · 연습방</title>
+    <link rel="icon" href="icons/icon32.png" />
+    <link rel="stylesheet" href="demo.css" />
+    <script src="demo.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section class="story">
+        <header>
+          <b>다음 한 장 연습방</b><span>가상 대화 · 전송 없음</span>
+        </header>
+        <div class="scene">
+          <div class="clock" aria-hidden="true"><i></i></div>
+          <h1>자정의 분실물 보관소</h1>
+          <p>막차가 떠난 뒤에만 문을 여는 곳.</p>
+          <p>돌려받을 물건에 내일 날짜가 적혀 있다.</p>
+        </div>
+        <article>
+          <h2><span>윤</span> 윤 · 야간 관리인</h2>
+          <p class="action">
+            윤이 카운터 위에 <button>낡은 열쇠</button> 하나를 올려놓는다.
+            옆에는 <button>기차표</button> 한 장이 놓여 있다.
+          </p>
+          <p>“이상하네요. 어제 맡기셨는데, 내일 잃어버리신다고요?”</p>
+        </article>
+        <div class="practice">
+          <p><b>내 차례</b> 밑줄 친 소품을 누르고 카드 한 장을 고르세요.</p>
+          <textarea
+            rows="3"
+            aria-label="연습용 입력창"
+            placeholder="패널에서 복사한 문장을 여기에 붙여 넣어 보세요."
+          ></textarea>
+        </div>
+        <div class="note">
+          제타에서는 단어를 선택한 뒤 마우스 오른쪽 버튼을 눌러 소품으로
+          가져옵니다.
+        </div>
+      </section>
+      <iframe title="다음 한 장 확장 프로그램" src="panel.html"></iframe>
+    </main>
+  </body>
+</html>

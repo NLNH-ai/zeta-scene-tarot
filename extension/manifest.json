@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "다음 한 장 · 제타 장면 타로",
+  "version": "1.0.0",
+  "minimum_chrome_version": "116",
+  "description": "제타에서 고른 소품 한 단어와 타로 한 장으로 다음 행동과 대사를 써 보세요. 비공식 창작 도구입니다.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": { "default_title": "다음 한 장 열기" },
+  "permissions": ["sidePanel", "contextMenus"],
+  "side_panel": { "default_path": "panel.html" },
+  "options_ui": { "page": "demo.html", "open_in_tab": true },
+  "background": { "service_worker": "worker.js", "type": "module" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

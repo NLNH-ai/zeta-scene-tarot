@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="none">
+<g fill="none" stroke="#b998ff" opacity=".5" stroke-width=".7">
+<ellipse cx="200" cy="114" rx="198" ry="101" transform="rotate(-8 200 114)"/>
+<ellipse cx="200" cy="114" rx="190" ry="98" transform="rotate(9 200 114)"/>
+</g>
+<path fill="#ffdf91" id="star" d="M30 9Q30 21 40 21Q30 21 30 33Q30 21 20 21Q30 21 30 9"/>
+<use href="#star" x="327" y="14"/><use href="#star" x="94" y="-12" transform="scale(.8)"/>
+<g fill="#fff2de">
+<circle r="2" cx="50" cy="9"/><circle r="1.5" cx="287" cy="10"/><circle r="2" cx="354" cy="16"/><circle r="1.5" cx="15" cy="160"/><circle r="1.8" cx="382" cy="170"/>
+</g></svg>

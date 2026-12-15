@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>다음 한 장 · 제타 장면 타로</title>
+    <link rel="icon" href="icons/icon32.png" />
+    <link rel="stylesheet" href="panel.css" />
+    <script type="module" src="panel.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="identity">
+        <img src="icons/mark.svg" alt="" width="32" height="32" />다음 한 장
+      </div>
+      <button
+        id="guide"
+        aria-label="사용법과 작품 출처"
+        title="사용법과 작품 출처"
+        aria-haspopup="dialog"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path
+            d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1.1.8-1.7 1.1-1.7 2.6M12 16.5h.01"
+          />
+        </svg>
+      </button>
+    </header>
+    <main>
+      <section id="pick">
+        <h1>다음 장면은<br /><span>어디로</span> 이어질까요?</h1>
+        <p class="intro">끌리는 그림을 골라 내 차례를 써 보세요.</p>
+        <div id="hand" aria-label="카드 세 장 중 하나 고르기"></div>
+        <button id="shuffle">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3 6h2q3 0 5 4l4 6q1 2 5 2h2m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-6q1-2 5-2h2m-3-3 3 3-3 3"
+            /></svg
+          >다른 세 장
+        </button>
+      </section>
+      <section id="reading" hidden>
+        <button id="back">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 5l-7 7 7 7" /></svg
+          >다른 카드 보기
+        </button>
+        <div class="focus-card">
+          <img id="picture" alt="" width="112" height="168" />
+          <div>
+            <div id="cardName"></div>
+            <h1 id="cue" tabindex="-1"></h1>
+            <p>상대의 반응은 열어 두고<br />내 행동부터 시작해요.</p>
+          </div>
+        </div>
+      </section>
+      <div class="prop-field">
+        <label for="prop">장면 속 소품 <small>선택</small></label>
+        <div class="field">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M14 5l5 5M4 20l1.2-5.1L16.6 3.5a2.1 2.1 0 013 0l1 1a2.1 2.1 0 010 3L9 18.8z"
+            />
+          </svg>
+          <input
+            type="text"
+            id="prop"
+            placeholder="예를 들어, 낡은 열쇠"
+            maxlength="16"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="clear" aria-label="소품 지우기" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <p id="hint">
+          제타에서 단어를 드래그한 뒤 우클릭으로 가져올 수 있어요.
+        </p>
+        <p id="propWarning" role="alert" hidden></p>
+      </div>
+      <section id="editor" hidden>
+        <div class="modes" role="group" aria-label="장면 표현 방식">
+          <button data-mode="line" aria-pressed="true">말하기</button>
+          <button data-mode="act" aria-pressed="false">행동만</button>
+          <button data-mode="question" aria-pressed="false">되묻기</button>
+        </div>
+        <div class="script">
+          <label for="draft">내 차례</label>
+          <button id="restore" hidden>새 초안 적용</button>
+          <textarea
+            id="draft"
+            rows="5"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="editHint"
+          ></textarea>
+          <p id="editHint">내 말투에 맞게 직접 고쳐도 돼요.</p>
+        </div>
+        <button id="copy">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="8" y="8" width="12" height="13" rx="2" />
+            <path
+              d="M15 5v-.5A1.5 1.5 0 0013.5 3h-9A1.5 1.5 0 003 4.5v10A1.5 1.5 0 004.5 16H5"
+            /></svg
+          >내 문장 복사
+        </button>
+      </section>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <footer>
+      <button id="reset">모두 비우기</button>
+      <span
+        >그림
+        <a
+          href="https://stolen-thyme.com/anecdotes-tarot/"
+          target="_blank"
+          rel="noreferrer"
+          >Yve Lepkowski</a
+        >
+        ·
+        <a
+          href="https://creativecommons.org/licenses/by-sa/4.0/"
+          target="_blank"
+          rel="noreferrer"
+          >CC BY-SA 4.0</a
+        ></span
+      >
+    </footer>
+    <dialog aria-labelledby="guideTitle">
+      <h2 id="guideTitle">한 단어로 장면 잇기</h2>
+      <ol>
+        <li>
+          제타에서 소품 이름을 선택하고 우클릭 메뉴의 ‘다음 한 장에서 소품으로
+          쓰기’를 누르세요. 직접 쓰거나 비워 둬도 돼요.
+        </li>
+        <li>
+          카드를 고르고 말하기, 행동만, 되묻기를 비교해 보세요. 별표 사이에는 내
+          행동을 적어요.
+        </li>
+        <li>
+          다듬은 문장을 복사한 뒤 제타에 붙여 넣으세요. 전송은 직접 결정해요.
+        </li>
+      </ol>
+      <p>
+        대화 기록을 읽지 않아요. 메뉴를 눌러 건넨 단어와 직접 쓴 내용은 브라우저
+        메모리에만 남아요. 같은 창의 다른 탭으로 옮기기 전에 ‘모두 비우기’를
+        누를 수 있어요. 복사한 내용은 기기 클립보드에 남을 수 있어요.
+      </p>
+      <p>
+        제타 비공식 확장 프로그램입니다. 12장의 창작 문구를 기기에서 조합합니다.
+      </p>
+      <p>
+        그림
+        <a
+          href="https://stolen-thyme.com/downloads/"
+          target="_blank"
+          rel="noreferrer"
+          >Anecdotes Tarot · Yve Lepkowski</a
+        ><br /><a
+          href="https://creativecommons.org/licenses/by-sa/4.0/"
+          target="_blank"
+          rel="noreferrer"
+          >CC BY-SA 4.0</a
+        >
+        · 원화 전체를 WebP로 변환
+      </p>
+      <div class="guide-actions">
+        <a id="demo" href="demo.html" target="_blank" rel="noreferrer"
+          >연습방 열기 ↗</a
+        ><button id="closeGuide" autofocus>닫기</button>
+      </div>
+    </dialog>
+    <template id="card">
+      <button class="tarot">
+        <span class="illustration"
+          ><img alt="" width="600" height="900"
+        /></span>
+        <strong></strong><span class="prompt"></span>
+      </button>
+    </template>
+  </body>
+</html>

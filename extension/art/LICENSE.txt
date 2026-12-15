@@ -1,0 +1,27 @@
+Anecdotes Tarot
+Artwork by Yve Lepkowski / Stolen Thyme
+https://stolen-thyme.com/anecdotes-tarot/
+Publisher's download and licensing statement:
+https://stolen-thyme.com/downloads/
+
+These card images and Fortune Desk's display derivatives are licensed under
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+
+Changes by Fortune Desk (2026-12-09):
+- Fronts use the creator's individually published web crops, preserving each
+  complete 600 x 900 image, including the embedded creator credit.
+- Fronts were converted to WebP; separate 180 x 270 thumbnails were resized
+  from the same full image. No illustration was repainted or composited.
+- The back uses 00_cardback.png from the official Pocket Edition ZIP.
+  Only the publisher-specified 0.125-inch print bleed was removed, followed
+  by resizing and WebP conversion. The intended card-back design is preserved.
+
+Credit the creator, link to the source and license, and indicate your changes.
+Share adaptations under CC BY-SA 4.0 and do not impose additional restrictions
+on these images. See the linked license for the complete terms and notices.
+This image license does not describe the license of unrelated application code.
+
+The artist has not endorsed Fortune Desk. Song audio, lyrics and guidebook
+interpretation text are not included in this image package.
